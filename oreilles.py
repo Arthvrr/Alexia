@@ -18,6 +18,15 @@ class Oreilles:
         except FileNotFoundError:
             # ... et au premier lancement seulement, on télécharge.
             self.whisper = WhisperModel(modele, **options)
+        self._reveiller_micro()
+
+    def _reveiller_micro(self):
+        """Ouvre le micro un instant : au tout début, le Mac n'envoie que du silence."""
+        try:
+            with sd.InputStream(samplerate=FREQUENCE, channels=1):
+                sd.sleep(500)
+        except sd.PortAudioError:
+            pass  # l'erreur s'affichera quand Arthur voudra parler
 
     def enregistrer(self):
         """Enregistre le micro jusqu'à ce qu'on appuie sur Entrée."""
@@ -51,7 +60,7 @@ class Oreilles:
         # Quand macOS bloque le micro, il n'y a pas d'erreur : juste un silence parfait.
         if not son.any():
             raise RuntimeError(
-                "aucun son reçu. Autorise ton terminal dans Réglages Système > "
-                "Confidentialité et sécurité > Microphone, puis relance-le."
+                "aucun son reçu. Réessaie ; si ça continue, vérifie que ton terminal est "
+                "autorisé dans Réglages Système > Confidentialité et sécurité > Microphone."
             )
         return self.transcrire(son)

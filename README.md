@@ -24,6 +24,6 @@ python main.py
 
 - [x] Conversation écrite (Ollama)
 - [x] Micro (Whisper)
-- [x] Voix (Piper)
+- [x] Voix (Piper ou Supertonic)
 - [ ] Mot d'éveil
 - [ ] Outils : minuteur, météo, recherche web

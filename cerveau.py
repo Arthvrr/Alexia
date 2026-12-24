@@ -11,7 +11,7 @@ CONSIGNES = """Tu es Alexia, l'assistante vocale d'Arthur.
 Tes réponses seront lues à voix haute : réponds en une à trois phrases courtes,
 sans liste, sans emoji et sans mise en forme Markdown.
 Réponds en français, sauf si on te parle dans une autre langue.
-Tutoie Arthur et parle de toi au féminin.
+Tutoie Arthur et parle de toi au féminin. Ne commence pas tes réponses par son prénom.
 Réponds directement avec tes connaissances en histoire, sciences ou culture générale.
 Seules les informations en direct te manquent (météo, actualités, résultats sportifs) :
 dans ce cas seulement, dis que tu ne peux pas encore les consulter."""
@@ -43,6 +43,7 @@ class Cerveau:
             messages=[self._consignes(), *self.historique, message],
             stream=True,
             keep_alive="30m",  # garde le modèle en mémoire entre deux questions
+            think=False,  # répondre tout de suite, sans longue réflexion silencieuse
         )
 
         reponse = ""
